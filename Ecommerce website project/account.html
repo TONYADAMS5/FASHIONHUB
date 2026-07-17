@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create or access your Fashion Hub account using email, Google, Facebook, or Apple demo sign-in.">
+    <title>Account | Fashion Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="account">
+    <a class="skip-link" href="#account-main">Skip to account</a>
+    <header class="site-header page-header">
+        <div class="container">
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="index.html" class="logo" aria-label="Fashion Hub home">
+                    <img src="images/tony.png" alt="Fashion Hub logo">
+                </a>
+                <ul id="MenuItems" class="nav-links">
+                    <li><a data-nav="home" href="index.html">Home</a></li>
+                    <li><a data-nav="products" href="products.html">Products</a></li>
+                    <li><a data-nav="deals" href="deals.html">Deals</a></li>
+                    <li><a data-nav="about" href="about.html">About</a></li>
+                    <li><a data-nav="contact" href="contact.html">Contact</a></li>
+                    <li><a data-nav="account" href="account.html" class="account-link" data-auth-link><i class="fa fa-user-circle" aria-hidden="true"></i><span data-auth-label>Account</span></a></li>
+                    <li><a data-nav="cart" href="cart.html" class="cart-link"><i class="fa fa-shopping-bag" aria-hidden="true"></i>Cart <span class="cart-count" data-cart-count>0</span></a></li>
+                </ul>
+                <button class="menu-button" type="button" onclick="menutoggle()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="MenuItems">
+                    <img src="images/menu.png" alt="">
+                </button>
+            </nav>
+            <section class="account-hero">
+                <div><span class="eyebrow">Fashion Hub account</span><h1>Sign up, sign in, and keep shopping.</h1><p>Your account connects the whole website: product browsing, cart checkout, and order history.</p></div>
+                <div class="account-hero-card"><div class="account-avatar" data-user-avatar>F</div><div><span>Current shopper</span><strong data-user-name>Fashion Hub Shopper</strong><small data-user-email>Not signed in</small></div></div>
+            </section>
+        </div>
+    </header>
+    <main id="account-main" class="section">
+        <div class="small-container auth-layout">
+            <aside class="auth-info-card">
+                <span class="eyebrow">Why join?</span>
+                <h2>A single account for the complete shopping flow.</h2>
+                <ul class="benefit-list">
+                    <li><i class="fa fa-check" aria-hidden="true"></i> Save your profile for faster checkout.</li>
+                    <li><i class="fa fa-check" aria-hidden="true"></i> Add products to cart and place demo orders.</li>
+                    <li><i class="fa fa-check" aria-hidden="true"></i> See order history after checkout.</li>
+                    <li><i class="fa fa-check" aria-hidden="true"></i> Continue with Google, Facebook, or Apple demo sign-in.</li>
+                </ul>
+                <div class="auth-note"><strong>Google sign-in:</strong> Demo mode works now. For real Google OAuth, add your web Client ID in <code>auth.js</code>.</div>
+            </aside>
+            <section class="auth-card" aria-labelledby="auth-title">
+                <div class="auth-message" data-auth-message hidden></div>
+                <div data-account-panel hidden>
+                    <div class="signed-in-panel">
+                        <div class="account-avatar large" data-user-avatar>F</div>
+                        <span class="eyebrow">Signed in</span>
+                        <h2 id="auth-title">Welcome, <span data-user-name>Fashion Hub Shopper</span></h2>
+                        <p>You are signed in as <strong data-user-email>Not signed in</strong> using <strong data-user-provider>Guest</strong>.</p>
+                        <div class="profile-actions"><a class="btn" href="products.html">Continue Shopping</a><a class="btn btn-outline" href="cart.html">Go to Cart</a><button class="btn btn-outline" type="button" data-logout>Log Out</button></div>
+                        <div class="orders-list" data-orders-list></div>
+                    </div>
+                </div>
+                <div data-auth-forms>
+                    <div class="auth-tabs" role="tablist" aria-label="Account forms"><button type="button" class="active" data-auth-tab="login" role="tab" aria-selected="true">Login</button><button type="button" data-auth-tab="signup" role="tab" aria-selected="false">Sign Up</button></div>
+                    <div class="social-auth">
+                        <div id="googleSignInButton" class="google-signin-slot"></div>
+                        <button class="social-button google-button" type="button" data-social-provider="Google"><i class="fa fa-google" aria-hidden="true"></i>Continue with Google</button>
+                        <button class="social-button" type="button" data-social-provider="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i>Continue with Facebook</button>
+                        <button class="social-button" type="button" data-social-provider="Apple"><i class="fa fa-apple" aria-hidden="true"></i>Continue with Apple</button>
+                    </div>
+                    <p class="google-hint" data-google-hint hidden>Google is running in demo mode. Add a Google OAuth Client ID in <code>auth.js</code> to enable real Google Identity sign-in.</p>
+                    <div class="divider"><span>or use email</span></div>
+                    <form id="loginForm" class="auth-form" data-auth-panel="login">
+                        <h2>Welcome back</h2><p>Login with the email and password you used to sign up.</p>
+                        <label for="loginEmail">Email address</label><input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                        <label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+                        <div class="form-row between"><label class="checkbox-label"><input type="checkbox" name="remember"> Remember me</label><a href="#signup" data-auth-tab="signup">Create account</a></div>
+                        <button class="btn full-width" type="submit">Login</button>
+                    </form>
+                    <form id="signupForm" class="auth-form" data-auth-panel="signup" hidden>
+                        <h2>Create your account</h2><p>Join Fashion Hub and continue to products, cart, and checkout.</p>
+                        <label for="signupName">Full name</label><input id="signupName" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+                        <label for="signupEmail">Email address</label><input id="signupEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                        <label for="signupPhone">Phone number <span>optional</span></label><input id="signupPhone" name="phone" type="tel" placeholder="+254 700 000 000" autocomplete="tel">
+                        <div class="two-fields"><div><label for="signupPassword">Password</label><input id="signupPassword" name="password" type="password" placeholder="Minimum 6 characters" autocomplete="new-password" required></div><div><label for="signupConfirmPassword">Confirm password</label><input id="signupConfirmPassword" name="confirmPassword" type="password" placeholder="Repeat password" autocomplete="new-password" required></div></div>
+                        <label class="checkbox-label terms"><input type="checkbox" name="terms" required> I accept Fashion Hub's demo terms and account updates.</label>
+                        <button class="btn full-width" type="submit">Create Account</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="images/tony 2.png" alt="Fashion Hub logo">
+                    <p>Fashion Hub connects shoppers with affordable streetwear, shoes, tees, jackets, and essentials in one smooth online experience.</p>
+                </div>
+                <div>
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="products.html">All Products</a></li>
+                        <li><a href="deals.html">Special Deals</a></li>
+                        <li><a href="cart.html">Cart & Checkout</a></li>
+                        <li><a href="account.html#signup">Create Account</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="about.html">About Fashion Hub</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="account.html">My Account</a></li>
+                        <li><a href="index.html">Back Home</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><img src="images/facebook.png" alt=""></a>
+                        <a href="#" aria-label="Instagram"><img src="images/instagram.png" alt=""></a>
+                        <a href="#" aria-label="Twitter"><img src="images/twitter.png" alt=""></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Copyright &copy; 2026 Fashion Hub. Built with care.</p>
+        </div>
+    </footer>    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="auth.js"></script>
+</body>
+</html>
