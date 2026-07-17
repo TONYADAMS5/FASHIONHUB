@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review your Fashion Hub cart, sign in, and complete demo checkout.">
+    <title>Cart & Checkout | Fashion Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cart">
+    <a class="skip-link" href="#cart-main">Skip to cart</a>
+    <header class="site-header page-header">
+        <div class="container">
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="index.html" class="logo" aria-label="Fashion Hub home">
+                    <img src="images/tony.png" alt="Fashion Hub logo">
+                </a>
+                <ul id="MenuItems" class="nav-links">
+                    <li><a data-nav="home" href="index.html">Home</a></li>
+                    <li><a data-nav="products" href="products.html">Products</a></li>
+                    <li><a data-nav="deals" href="deals.html">Deals</a></li>
+                    <li><a data-nav="about" href="about.html">About</a></li>
+                    <li><a data-nav="contact" href="contact.html">Contact</a></li>
+                    <li><a data-nav="account" href="account.html" class="account-link" data-auth-link><i class="fa fa-user-circle" aria-hidden="true"></i><span data-auth-label>Account</span></a></li>
+                    <li><a data-nav="cart" href="cart.html" class="cart-link"><i class="fa fa-shopping-bag" aria-hidden="true"></i>Cart <span class="cart-count" data-cart-count>0</span></a></li>
+                </ul>
+                <button class="menu-button" type="button" onclick="menutoggle()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="MenuItems">
+                    <img src="images/menu.png" alt="">
+                </button>
+            </nav>
+            <section class="page-hero">
+                <div><span class="eyebrow">Cart & checkout</span><h1>Finish your order in one connected flow.</h1><p>Review your cart, sign in if needed, enter delivery details, and place a demo order.</p></div>
+                <div class="page-hero-card"><span>Checkout rule</span><strong>Sign in required</strong><p>Create an account first so your orders can be saved.</p></div>
+            </section>
+        </div>
+    </header>
+    <main id="cart-main" class="section">
+        <div class="small-container cart-layout">
+            <section>
+                <div class="section-heading split-heading">
+                    <div><span class="eyebrow">Your bag</span><h2>Cart Items</h2></div>
+                    <button class="mini-btn" type="button" data-clear-cart>Clear Cart</button>
+                </div>
+                <div class="cart-list" data-cart-list></div>
+                <div class="empty-state" data-cart-empty><h3>Your cart is empty.</h3><p>Browse products and add something stylish.</p><a class="btn" href="products.html">Shop Products</a></div>
+                <div data-order-confirmation hidden></div>
+            </section>
+            <aside data-checkout-panel>
+                <div class="cart-summary">
+                    <h2>Order Summary</h2>
+                    <div class="summary-line"><span>Subtotal</span><strong data-summary-subtotal>Ksh 0</strong></div>
+                    <div class="summary-line"><span>Delivery</span><strong data-summary-shipping>Free</strong></div>
+                    <div class="summary-line total"><span>Total</span><strong data-summary-total>Ksh 0</strong></div>
+                </div>
+                <div class="checkout-card">
+                    <div class="login-required" data-login-required><strong>Login required.</strong><p>Please sign up or log in before placing an order.</p><a href="account.html?next=cart.html#signup" class="text-link">Sign in to checkout</a></div>
+                    <form class="checkout-form" data-checkout-form>
+                        <h2>Delivery Details</h2>
+                        <label for="checkoutName">Full name</label><input id="checkoutName" name="name" required>
+                        <label for="checkoutEmail">Email</label><input id="checkoutEmail" name="email" type="email" required>
+                        <label for="checkoutPhone">Phone</label><input id="checkoutPhone" name="phone" type="tel" required placeholder="+254 700 000 000">
+                        <label for="checkoutLocation">Delivery location</label><input id="checkoutLocation" name="location" required placeholder="Town / estate / pickup point">
+                        <label for="checkoutPayment">Payment method</label><select id="checkoutPayment" name="payment"><option>M-Pesa on delivery</option><option>Cash on delivery</option><option>Card on delivery</option></select>
+                        <label for="checkoutNotes">Notes</label><textarea id="checkoutNotes" name="notes" rows="3" placeholder="Size notes, colours, or delivery instructions"></textarea>
+                        <button class="btn full-width" type="submit">Place Order</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="images/tony 2.png" alt="Fashion Hub logo">
+                    <p>Fashion Hub connects shoppers with affordable streetwear, shoes, tees, jackets, and essentials in one smooth online experience.</p>
+                </div>
+                <div>
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="products.html">All Products</a></li>
+                        <li><a href="deals.html">Special Deals</a></li>
+                        <li><a href="cart.html">Cart & Checkout</a></li>
+                        <li><a href="account.html#signup">Create Account</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="about.html">About Fashion Hub</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="account.html">My Account</a></li>
+                        <li><a href="index.html">Back Home</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><img src="images/facebook.png" alt=""></a>
+                        <a href="#" aria-label="Instagram"><img src="images/instagram.png" alt=""></a>
+                        <a href="#" aria-label="Twitter"><img src="images/twitter.png" alt=""></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Copyright &copy; 2026 Fashion Hub. Built with care.</p>
+        </div>
+    </footer>
+    <script src="auth.js"></script>
+</body>
+</html>

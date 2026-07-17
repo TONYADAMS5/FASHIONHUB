@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse Fashion Hub products, filter by category, add items to cart, and continue checkout.">
+    <title>Products | Fashion Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="products">
+    <a class="skip-link" href="#products">Skip to products</a>
+    <header class="site-header page-header">
+        <div class="container">
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="index.html" class="logo" aria-label="Fashion Hub home">
+                    <img src="images/tony.png" alt="Fashion Hub logo">
+                </a>
+                <ul id="MenuItems" class="nav-links">
+                    <li><a data-nav="home" href="index.html">Home</a></li>
+                    <li><a data-nav="products" href="products.html">Products</a></li>
+                    <li><a data-nav="deals" href="deals.html">Deals</a></li>
+                    <li><a data-nav="about" href="about.html">About</a></li>
+                    <li><a data-nav="contact" href="contact.html">Contact</a></li>
+                    <li><a data-nav="account" href="account.html" class="account-link" data-auth-link><i class="fa fa-user-circle" aria-hidden="true"></i><span data-auth-label>Account</span></a></li>
+                    <li><a data-nav="cart" href="cart.html" class="cart-link"><i class="fa fa-shopping-bag" aria-hidden="true"></i>Cart <span class="cart-count" data-cart-count>0</span></a></li>
+                </ul>
+                <button class="menu-button" type="button" onclick="menutoggle()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="MenuItems">
+                    <img src="images/menu.png" alt="">
+                </button>
+            </nav>
+            <section class="page-hero">
+                <div><span class="eyebrow">Complete collection</span><h1>Shop every Fashion Hub product.</h1><p>Search, filter, sort, and add items to your cart. The cart follows you throughout the website.</p></div>
+                <div class="page-hero-card"><span>Delivery</span><strong>Free from Ksh 5,000</strong><p>Orders below Ksh 5,000 include a Ksh 250 delivery fee.</p></div>
+            </section>
+        </div>
+    </header>
+    <main id="products" class="section">
+        <div class="small-container">
+            <section data-product-detail hidden></section>
+            <div class="product-toolbar" aria-label="Product filters">
+                <input type="search" placeholder="Search shoes, tees, boots..." data-product-search>
+                <select data-product-category aria-label="Filter by category">
+                    <option value="all">All categories</option>
+                    <option value="Sneakers">Sneakers</option>
+                    <option value="T-shirts">T-shirts</option>
+                    <option value="Jackets">Jackets</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Boots">Boots</option>
+                    <option value="Formal">Formal</option>
+                    <option value="Sandals">Sandals</option>
+                </select>
+                <select data-product-sort aria-label="Sort products">
+                    <option value="featured">Featured first</option>
+                    <option value="price-low">Price: low to high</option>
+                    <option value="price-high">Price: high to low</option>
+                    <option value="name">Name A-Z</option>
+                </select>
+            </div>
+            <div class="product-grid" data-products-grid></div>
+            <p class="empty-state" data-products-empty hidden>No products match your search yet. Try another category.</p>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="images/tony 2.png" alt="Fashion Hub logo">
+                    <p>Fashion Hub connects shoppers with affordable streetwear, shoes, tees, jackets, and essentials in one smooth online experience.</p>
+                </div>
+                <div>
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="products.html">All Products</a></li>
+                        <li><a href="deals.html">Special Deals</a></li>
+                        <li><a href="cart.html">Cart & Checkout</a></li>
+                        <li><a href="account.html#signup">Create Account</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="about.html">About Fashion Hub</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="account.html">My Account</a></li>
+                        <li><a href="index.html">Back Home</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><img src="images/facebook.png" alt=""></a>
+                        <a href="#" aria-label="Instagram"><img src="images/instagram.png" alt=""></a>
+                        <a href="#" aria-label="Twitter"><img src="images/twitter.png" alt=""></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Copyright &copy; 2026 Fashion Hub. Built with care.</p>
+        </div>
+    </footer>
+    <script src="auth.js"></script>
+</body>
+</html>
